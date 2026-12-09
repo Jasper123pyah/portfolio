@@ -1,0 +1,55 @@
+// The reset and the frame every shader sits in.
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+// A shader with a CSS stand-in underneath. The canvas fades in over it once
+// the first frame has been drawn.
+.shader {
+  position: relative;
+  overflow: hidden;
+}
+
+.shader__stand-in {
+  position: absolute;
+  inset: 0;
+
+  > * {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// The runtime sets the wrapper's position inline; pinning it to the frame keeps
+// the canvas the frame's size even when that size comes from a flex layout.
+.shader__canvas {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+
+.shader[data-status='ready'] .shader__canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .shader__canvas {
+    transition: none;
+  }
+}

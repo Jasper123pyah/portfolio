@@ -1,0 +1,590 @@
+// The site: one typeface pushed wide and heavy, one flat colour per
+// section. Spacing from 4 8 12 16 24 32 48 64 96; type pairs 14/20 meta,
+// 18/28 body, 28/32 title, plus the display sizes.
+.site {
+  --night: #0f1724;
+  --violet: #6a3fc4;
+  --cyan: #20a4c8;
+  --sky: #8fe0f5;
+  --orchid: #c58be8;
+  --pink: #e8457f;
+  --pink-deep: #cf2b67;
+  --white: #ffffff;
+
+  --face: 'Archivo Variable', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+
+  --pad: 32px;
+  --section: 96px;
+  --giant: clamp(48px, 9vw, 152px);
+
+  $narrow: 900px;
+
+  min-height: 100vh;
+  background: var(--night);
+  color: var(--white);
+  font-family: var(--face);
+  font-size: 18px;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: $narrow) {
+    --pad: 20px;
+    --section: 64px;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ol {
+    margin: 0;
+    padding: 0;
+  }
+
+  ol {
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--pink);
+    color: var(--white);
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  // Every heading is the same voice: wide, heavy, capitals.
+  h1,
+  h2,
+  h3,
+  .lead {
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin-bottom: 48px;
+    font-size: var(--giant);
+    line-height: 0.86;
+  }
+
+  .chip {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--night);
+    color: var(--white);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+  }
+
+  // ------------------------------------------------------------- stand-ins
+
+  .stand-in--strata {
+    background:
+      radial-gradient(ellipse 22% 26% at 50% 50%, var(--night), transparent 100%),
+      conic-gradient(from 210deg at 50% 50%, var(--violet), var(--cyan), var(--pink), var(--orchid), var(--violet));
+  }
+
+  .stand-in--speed {
+    background:
+      linear-gradient(to top, var(--night) 0%, transparent 60%),
+      linear-gradient(100deg, var(--pink) 0%, var(--violet) 46%, var(--night) 50%, var(--violet) 54%, var(--cyan) 100%);
+  }
+
+  // ------------------------------------------------------------------ hero
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px var(--pad) 32px;
+    overflow: hidden;
+  }
+
+  .hero__shader {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__top,
+  .hero__bottom {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero__bottom {
+    align-items: flex-end;
+  }
+
+  .chip--nav {
+    display: flex;
+    gap: 16px;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        color: var(--sky);
+      }
+    }
+  }
+
+  .chip--time time {
+    margin-left: 8px;
+    font-variant-numeric: tabular-nums;
+    color: var(--sky);
+  }
+
+  // White on every band of colour; the soft shadow keeps it off the light ones.
+  .hero h1 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: clamp(44px, 12.6vw, 232px);
+    line-height: 0.82;
+    font-weight: 900;
+    font-stretch: 100%;
+    letter-spacing: -0.045em;
+    text-align: center;
+    color: var(--white);
+    text-shadow: 0 4px 48px rgba(15, 23, 36, 0.5);
+    pointer-events: none;
+  }
+
+  // ----------------------------------------------------------------- bands
+
+  .band {
+    padding: var(--section) 0;
+  }
+
+  .band--cyan {
+    background: var(--cyan);
+    color: var(--night);
+  }
+
+  .band--violet {
+    background: var(--violet);
+  }
+
+  // ------------------------------------------------------------------- now
+
+  .band--cyan {
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .now {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: end;
+  }
+
+  .now__text {
+    grid-column: 1 / span 8;
+    padding-bottom: var(--section);
+  }
+
+  .lead {
+    max-width: 22ch;
+    font-size: clamp(28px, 3.6vw, 56px);
+    line-height: 1;
+  }
+
+  .now__body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+    margin-top: 48px;
+    font-weight: 500;
+
+    p:last-child {
+      grid-column: 1 / -1;
+      max-width: 56ch;
+    }
+  }
+
+  .now__portrait {
+    grid-column: 9 / span 4;
+    width: 100%;
+    height: auto;
+    // A cut-out standing on the bottom edge of the band.
+    filter: drop-shadow(-12px 0 0 var(--night));
+  }
+
+  // ------------------------------------------------------------------ work
+
+  .band--night {
+    padding-top: 0;
+  }
+
+  // Threads of light behind the heading. The canvas is screened onto the band,
+  // so its black falls away and only the light is left on the navy.
+  .work-head {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(320px, 60vh, 600px);
+    margin-bottom: 48px;
+
+    .wrap {
+      position: relative;
+      pointer-events: none;
+    }
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+
+  .work-head__shader {
+    position: absolute;
+    inset: 0;
+
+    canvas {
+      mix-blend-mode: screen;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+      mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    }
+  }
+
+  // The canvas is see-through where it is black, so the stand-in has to leave
+  // once the shader is drawing.
+  .work-head__shader .shader__stand-in {
+    transition: opacity 900ms ease-out;
+  }
+
+  .work-head__shader[data-status='ready'] .shader__stand-in {
+    opacity: 0;
+  }
+
+  .stand-in--threads {
+    background:
+      radial-gradient(ellipse 50% 8% at 50% 50%, rgba(255, 255, 255, 0.5), transparent 100%),
+      radial-gradient(ellipse 70% 40% at 30% 50%, rgba(32, 164, 200, 0.35), transparent 100%),
+      radial-gradient(ellipse 70% 40% at 70% 50%, rgba(230, 70, 180, 0.35), transparent 100%);
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 280px;
+    column-gap: 32px;
+    align-items: start;
+    padding: 32px 0;
+    border-top: 2px solid var(--white);
+
+    &:last-child {
+      border-bottom: 2px solid var(--white);
+    }
+  }
+
+  .row__no {
+    padding-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--pink);
+  }
+
+  .row h3 {
+    font-size: clamp(32px, 5.4vw, 88px);
+    line-height: 0.9;
+    transition: color 160ms ease-out;
+  }
+
+  .row__role {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--sky);
+  }
+
+  .row__text {
+    max-width: 58ch;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .row__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+
+    a:hover {
+      color: var(--sky);
+    }
+  }
+
+  .row__image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 8px;
+    object-fit: cover;
+    transform: rotate(2deg);
+    transition: transform 200ms ease-out;
+  }
+
+  .row:nth-child(even) .row__image {
+    transform: rotate(-2deg);
+  }
+
+  @media (hover: hover) {
+    .row:hover {
+      h3 {
+        color: var(--sky);
+      }
+
+      .row__image {
+        transform: rotate(0deg) scale(1.04);
+      }
+    }
+
+    .row:nth-child(3n + 2):hover h3 {
+      color: var(--orchid);
+    }
+
+    .row:nth-child(3n):hover h3 {
+      color: var(--pink);
+    }
+  }
+
+  // ------------------------------------------------------------------ path
+
+  .path li {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    column-gap: 32px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.4);
+
+    h3 {
+      font-size: 28px;
+      line-height: 32px;
+      font-stretch: 100%;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 20px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+  }
+
+  .path__period {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--sky);
+  }
+
+  .path__org {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .path__before {
+    max-width: 60ch;
+    padding-top: 24px;
+    border-top: 2px solid rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  // --------------------------------------------------------------- contact
+
+  .contact {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--night);
+  }
+
+  .contact__shader {
+    position: absolute;
+    inset: 0;
+  }
+
+  .contact__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-top: var(--section);
+    padding-bottom: 32px;
+    pointer-events: none;
+
+    a {
+      pointer-events: auto;
+    }
+
+    h2 {
+      max-width: 10ch;
+      margin-bottom: 32px;
+      text-shadow: 0 2px 32px rgba(15, 23, 36, 0.6);
+    }
+  }
+
+  .button {
+    padding: 16px 24px;
+    border-radius: 999px;
+    background: var(--pink-deep);
+    color: var(--white);
+    font-weight: 800;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 160ms ease-out;
+
+    &:hover {
+      background: var(--white);
+      color: var(--night);
+    }
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    width: 100%;
+    margin-top: 32px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 700;
+
+    a:hover {
+      color: var(--sky);
+    }
+
+    span {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+    }
+  }
+
+  // ---------------------------------------------------------------- narrow
+
+  @media (max-width: $narrow) {
+    .hero {
+      padding-top: 16px;
+    }
+
+    .hero__top {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .chip--nav {
+      align-self: stretch;
+      justify-content: space-between;
+    }
+
+    .hero__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 32px;
+    }
+
+    h2 {
+      margin-bottom: 32px;
+    }
+
+    .work-head {
+      min-height: 280px;
+      margin-bottom: 32px;
+    }
+
+    .now__text,
+    .now__portrait {
+      grid-column: 1 / -1;
+    }
+
+    .now__text {
+      padding-bottom: 32px;
+    }
+
+    .now__body {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 32px;
+    }
+
+    .now__portrait {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .row {
+      grid-template-columns: 32px minmax(0, 1fr);
+      column-gap: 12px;
+      row-gap: 24px;
+    }
+
+    .row__image {
+      grid-column: 2;
+    }
+
+    .path li {
+      grid-template-columns: 104px minmax(0, 1fr);
+      column-gap: 16px;
+    }
+
+    .path__org {
+      grid-column: 2;
+      text-align: left;
+    }
+
+    .contact__links {
+      padding-bottom: 32px;
+    }
+  }
+}
