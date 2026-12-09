@@ -15,11 +15,11 @@ export const links = {
 export const tagline = 'AI agents that do the work, and the software around them.';
 
 export const intro = {
-  lead: 'I lead AI and software at 2 Escape, a growth partner for luxury brands in home & interior and real estate.',
+  lead: 'I lead AI and software at 2\u00a0Escape, a growth partner for luxury brands in home & interior and real estate.',
   body: (age: number) => [
-    'Branding, content, marketing and sales all run through one system there. That system is my job: the agents, the integrations, the dashboards, and the tools the team works in every day.',
-    'One example. Every morning at nine, an agent reads our partners’ marketing and sales data and tells the team where the opportunities are and where to adjust: cost per lead, ad spend, lead follow-up, showroom appointments, no-shows and sales.',
-    `I’m ${age}, pragmatic and curious, and at my best in fast-moving places where I can own the whole thing. Outside work it’s chess, the gym, games, and finding new places to eat.`,
+    'Branding, content, marketing and sales all run through one system there, and that system is my job. I build the agents and integrations behind it, and the tools the team works in every day.',
+    'I want AI to do the repetitive work, and I want the team to see what a campaign led to, down to the showroom appointment and the sale.',
+    `I’m ${age}. I work best when things move fast and I can own the whole thing. Outside work I play chess and games, go to the gym, and look for new places to eat.`,
   ],
 };
 
@@ -42,7 +42,7 @@ export const work: WorkItem[] = [
     name: 'PERSPEX',
     role: 'Full-stack developer, with Elecho',
     description:
-      'A medical platform where company doctors, insurance physicians and case managers share and discuss patient cases safely. .NET backend, React frontend, ISO 27001 certified in 2026.',
+      'A medical platform where company doctors, insurance physicians and case managers discuss patient cases securely. I built it in .NET and React, and it was ISO 27001 certified in 2026.',
     image: perspex,
     links: [{ label: 'perspex.health', href: 'https://perspex.health' }],
   },
@@ -51,7 +51,7 @@ export const work: WorkItem[] = [
     name: 'Claudia',
     role: 'AI & automation, Proforto',
     description:
-      'A Mac Mini running OpenClaw with a crew of agents behind Proforto’s departments. Some write and test software in loops, some support performance marketing, some help finance with reconciliation and bookings.',
+      'A Mac Mini running OpenClaw, with agents that support Proforto’s departments. They write and test software in loops, help with performance marketing, and do reconciliation and bookings for finance.',
     links: [],
   },
   {
@@ -59,7 +59,7 @@ export const work: WorkItem[] = [
     name: 'Elecho',
     role: 'Co-founder',
     description:
-      'AI employees that run around the clock and take over repetitive processes for Dutch e-commerce, retail and wholesale. I also designed and built the site, in Next.js.',
+      'Elecho sets up AI employees for Dutch e-commerce, retail and wholesale companies. They take over repetitive work and run day and night. I also designed and built the site in Next.js.',
     image: elecho,
     links: [{ label: 'elecho.io', href: 'https://elecho.io' }],
   },
@@ -68,7 +68,7 @@ export const work: WorkItem[] = [
     name: 'Glow 2023',
     role: 'Lead frontend developer & scrum master',
     description:
-      'An installation for Eindhoven’s light festival where visitors made one collaborative artwork together, generated with Stable Diffusion. Built with a team at Fontys ICT.',
+      'For Eindhoven’s light festival we built an installation where visitors made one artwork together, generated with Stable Diffusion. A team project at Fontys ICT.',
     image: glow,
     links: [
       {
@@ -82,7 +82,7 @@ export const work: WorkItem[] = [
     name: 'Websites',
     role: 'Freelance, as Webyx',
     description:
-      'Sites for small businesses, from first sketch to deployment.',
+      'Websites for small businesses. I design and build them myself.',
     image: websites,
     links: [
       { label: 'Taste of Home', href: 'https://taste-of-home.nl' },
@@ -110,7 +110,7 @@ export const path: PathItem[] = [
     period: '2025 – 2026',
     title: 'Automations engineer',
     org: 'Proforto',
-    detail: 'Software and AI to improve processes across every department.',
+    detail: 'I improved processes in every department with software and AI.',
   },
   {
     period: '2024 – now',
@@ -150,4 +150,4 @@ export const path: PathItem[] = [
 ];
 
 export const beforeSoftware =
-  'Before software: a year of law in Tilburg (2016 – 2017) and a year of social work at Fontys (2017 – 2018).';
+  'Before software I studied law in Tilburg for a year (2016 to 2017) and social work at Fontys for another (2017 to 2018).';
