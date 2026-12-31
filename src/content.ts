@@ -85,6 +85,7 @@ export const work: WorkItem[] = [
       'Websites for small businesses. I design and build them myself.',
     image: websites,
     links: [
+      { label: 'Customworks', href: 'https://customworks.nu' },
       { label: 'Taste of Home', href: 'https://taste-of-home.nl' },
       { label: 'Rayven Recordings', href: 'https://rayvenrecordings.nl' },
       { label: 'Gabz Hair', href: 'https://gabzhair.nl' },
